@@ -2,7 +2,7 @@
 //! of images and export the result.
 //!
 //! ```text
-//! screenforge --preset NAME [--output FILE] [--width N] IMAGE...
+//! screenforge --preset NAME [--output FILE] [--width N] [--aspect W:H] IMAGE...
 //! screenforge --list-presets
 //! ```
 //!
@@ -22,7 +22,7 @@ pub(crate) fn wants_cli(args: &[String]) -> bool {
 
 fn usage() -> String {
     gettext(
-        "Usage:\n  screenforge [FILE…]                  open the app\n  screenforge --preset NAME [--output FILE] [--width N] IMAGE…\n                                       render IMAGEs with a saved preset\n  screenforge --list-presets           list saved presets\n\nThe output format follows the file extension: png, jpg, webp, avif, pdf or webm (animated).",
+        "Usage:\n  screenforge [FILE…]                  open the app\n  screenforge --preset NAME [--output FILE] [--width N] [--aspect W:H] IMAGE…\n                                       render IMAGEs with a saved preset;\n                                       --aspect widens the margins to a fixed\n                                       aspect ratio such as 16:9\n  screenforge --list-presets           list saved presets\n\nThe output format follows the file extension: png, jpg, webp, avif, pdf or webm (animated).",
     )
 }
 
@@ -41,6 +41,7 @@ fn run_inner(args: &[String]) -> Result<(), String> {
     let mut preset_name = None;
     let mut output = PathBuf::from("screenforge.png");
     let mut width = None;
+    let mut aspect = None;
     let mut images = Vec::new();
     let mut iter = args.iter();
     while let Some(arg) = iter.next() {
@@ -61,6 +62,7 @@ fn run_inner(args: &[String]) -> Result<(), String> {
                 let value = iter.next().ok_or_else(usage)?;
                 width = Some(value.parse::<u32>().map_err(|_| gettext("--width needs a number of pixels"))?);
             }
+            "--aspect" => aspect = Some(parse_aspect(iter.next().ok_or_else(usage)?)?),
             other if other.starts_with('-') => return Err(format!("{}\n\n{}", gettext("Unknown option: {option}").replace("{option}", other), usage())),
             image => images.push(PathBuf::from(image)),
         }
@@ -92,11 +94,26 @@ fn run_inner(args: &[String]) -> Result<(), String> {
     if let Some(width) = width {
         document.canvas.export_target_width = width;
     }
+    if aspect.is_some() {
+        document.canvas.aspect = aspect;
+    }
     screenforge_core::layout::fit_canvas_to_content(&mut document);
     let background_image = background_image_path(&document.background).map(|p| import::decode_image(&p)).transpose().map_err(|e| e.to_string())?;
     export::render_and_write(&document, &decoded, background_image.as_ref(), &output).map_err(|err| err.to_string())?;
     println!("{}", output.display());
     Ok(())
+}
+
+/// Parses an aspect ratio such as `16:9` (also `16x9` or `16/9`).
+fn parse_aspect(value: &str) -> Result<(u32, u32), String> {
+    let error = || gettext("--aspect needs a ratio such as 16:9");
+    let (w, h) = value.split_once([':', 'x', '/']).ok_or_else(error)?;
+    let w = w.trim().parse::<u32>().map_err(|_| error())?;
+    let h = h.trim().parse::<u32>().map_err(|_| error())?;
+    if w == 0 || h == 0 {
+        return Err(error());
+    }
+    Ok((w, h))
 }
 
 fn format_for(path: &std::path::Path) -> Result<ExportFormat, String> {
@@ -109,5 +126,24 @@ fn format_for(path: &std::path::Path) -> Result<ExportFormat, String> {
         "pdf" => Ok(ExportFormat::Pdf),
         "webm" => Ok(ExportFormat::WebM),
         _ => Err(gettext("Unsupported output format “{ext}”; use png, jpg, webp, avif, pdf or webm.").replace("{ext}", &ext)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_aspect;
+
+    #[test]
+    fn parses_common_ratio_spellings() {
+        assert_eq!(parse_aspect("16:9"), Ok((16, 9)));
+        assert_eq!(parse_aspect("4x3"), Ok((4, 3)));
+        assert_eq!(parse_aspect("9/16"), Ok((9, 16)));
+    }
+
+    #[test]
+    fn rejects_broken_ratios() {
+        assert!(parse_aspect("16").is_err());
+        assert!(parse_aspect("16:0").is_err());
+        assert!(parse_aspect("a:b").is_err());
     }
 }

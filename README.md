@@ -78,7 +78,8 @@ Every composition is kept as a scene with all its settings: the start screen
 shows them as preview cards to reopen, rename, duplicate or delete, and they
 save themselves. Export a scene as a `.screenforge` file to share it, and
 reuse your look as presets, also from the command line:
-`screenforge --preset Blog --output shots.png *.png`.
+`screenforge --preset Blog --output shots.png *.png`. Add `--aspect 16:9`
+for a fixed aspect ratio, for example a blog header image.
 
 </td>
 </tr>

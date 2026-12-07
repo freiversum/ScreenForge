@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screenforge\n"
 "Report-Msgid-Bugs-To: https://github.com/freiversum/ScreenForge/issues\n"
-"POT-Creation-Date: 2026-11-20 14:59+0100\n"
+"POT-Creation-Date: 2026-12-07 22:40+0100\n"
 "PO-Revision-Date: 2026-10-06 19:00+0200\n"
 "Last-Translator: Christoph Langner\n"
 "Language-Team: German\n"
@@ -793,37 +793,45 @@ msgstr "adb nicht gefunden"
 msgid ""
 "Usage:\n"
 "  screenforge [FILE…]                  open the app\n"
-"  screenforge --preset NAME [--output FILE] [--width N] IMAGE…\n"
-"                                       render IMAGEs with a saved preset\n"
+"  screenforge --preset NAME [--output FILE] [--width N] [--aspect W:H] IMAGE…\n"
+"                                       render IMAGEs with a saved preset;\n"
+"                                       --aspect widens the margins to a fixed\n"
+"                                       aspect ratio such as 16:9\n"
 "  screenforge --list-presets           list saved presets\n"
 "\n"
 "The output format follows the file extension: png, jpg, webp, avif, pdf or webm (animated)."
 msgstr ""
 "Aufruf:\n"
 "  screenforge [DATEI…]                 die App öffnen\n"
-"  screenforge --preset NAME [--output DATEI] [--width N] BILD…\n"
-"                                       BILDer mit einem gespeicherten Preset rendern\n"
+"  screenforge --preset NAME [--output DATEI] [--width N] [--aspect B:H] BILD…\n"
+"                                       BILDer mit einem gespeicherten Preset rendern;\n"
+"                                       --aspect verbreitert die Ränder auf ein festes\n"
+"                                       Seitenverhältnis wie 16:9\n"
 "  screenforge --list-presets           gespeicherte Presets auflisten\n"
 "\n"
 "Das Ausgabeformat richtet sich nach der Dateiendung: png, jpg, webp, avif, pdf oder webm (animiert)."
 
-#: app/src/cli.rs:62
+#: app/src/cli.rs:63
 msgid "--width needs a number of pixels"
 msgstr "--width braucht eine Pixelzahl"
 
-#: app/src/cli.rs:64
+#: app/src/cli.rs:66
 msgid "Unknown option: {option}"
 msgstr "Unbekannte Option: {option}"
 
-#: app/src/cli.rs:70
+#: app/src/cli.rs:72
 msgid "No images given."
 msgstr "Keine Bilder angegeben."
 
-#: app/src/cli.rs:75
+#: app/src/cli.rs:77
 msgid "No preset named “{name}”. See --list-presets."
 msgstr "Kein Preset namens „{name}“. Siehe --list-presets."
 
-#: app/src/cli.rs:111
+#: app/src/cli.rs:109
+msgid "--aspect needs a ratio such as 16:9"
+msgstr "--aspect braucht ein Seitenverhältnis wie 16:9"
+
+#: app/src/cli.rs:128
 msgid "Unsupported output format “{ext}”; use png, jpg, webp, avif, pdf or webm."
 msgstr "Nicht unterstütztes Ausgabeformat „{ext}“; möglich sind png, jpg, webp, avif, pdf oder webm."
 

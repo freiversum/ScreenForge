@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Command line: `--aspect W:H` (for example `--aspect 16:9`) renders
+  with a fixed aspect ratio. The canvas grows in the short direction and
+  the screenshots stay centered, so a preset's own margins no longer
+  decide the output shape. `16x9` and `16/9` work too.
 - About dialog: link "A star in the freiversum" to
   https://freiversum.de/, the umbrella brand over the author's
   independent projects (German: "Ein Stern im freiversum").
