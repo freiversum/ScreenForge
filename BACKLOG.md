@@ -94,3 +94,8 @@ Follow-ups from phase 5:
 
 Already done from earlier idea lists: alignment tool and eyedropper
 (v0.19.0), callouts (v0.22.0).
+
+## GitHub presentation
+
+- [ ] Social preview image with the next update: a screenshot or a designed card of the app, 1280×640 PNG (2:1), under 1 MB, keep text and key content in the centre with ~40 px margin. Keep the source in the repo (`docs/social-preview.png`). Upload by hand under *Settings* | *General* | *Social preview* (there is no API for it). GitHub shows it on topic pages (github.com/topics/…), in Explore, and as the link card on Mastodon, Bluesky and in chats.
+- [ ] Add topics in the *About* box (e.g. `linux`, `gnome`, `gtk4`, `libadwaita`, `rust` – whatever fits); without topics the repository does not appear on any topic page.
